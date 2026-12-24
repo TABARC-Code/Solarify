@@ -62,9 +62,10 @@ function elementsAt(el, T){
     ln: (el.ln[0] + el.ln[1] * T) * DEG
   };
 }
+// Start stretched orbits at pi: from the usual first guess, Newton can shoot off and never come back.
 function solveKepler(M, e){
-  var E = M + e * Math.sin(M);
-  for (var i = 0; i < 30; i++){
+  var E = e < 0.8 ? M + e * Math.sin(M) : (M < 0 ? -Math.PI : Math.PI);
+  for (var i = 0; i < 60; i++){
     var dE = (M - (E - e * Math.sin(E))) / (1 - e * Math.cos(E));
     E += dE;
     if (Math.abs(dE) < 1e-11) break;

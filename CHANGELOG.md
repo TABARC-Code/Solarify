@@ -32,3 +32,4 @@ Tests: 33 orbit checks and 80 builder checks.
 ### Since 0.7.0
 
 - The browser checks are in the repository now, in `tests/browser/`, with a runner (`node tests/browser/run.js`) and a `package.json` that pulls in Playwright. They used to live on my machine only, which was no use to anyone else.
+- The Kepler solver now copes with very stretched orbits (eccentricity up to 0.999). It could go badly wrong up there. Nothing Solarify builds goes past 0.6, so no existing system moves.

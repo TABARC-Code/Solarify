@@ -43,13 +43,14 @@ check('planets get further from the Sun in order',
 /* --- Kepler's equation --- */
 (function(){
   var worst = 0, cases = 0;
-  [0, 0.0167, 0.0934, 0.2056, 0.5, 0.9].forEach(function(e){
-    for (var M = -3.1; M <= 3.1; M += 0.31){
+  [0, 0.0167, 0.0934, 0.2056, 0.5, 0.79, 0.8, 0.9, 0.99, 0.999].forEach(function(e){
+    for (var i = -1000; i <= 1000; i++){
+      var M = i / 1000 * Math.PI;                        // fine steps: the old failures were near M = 0
       var E = O.solveKepler(M, e);                       // the shipped solver, not a copy of it
       worst = Math.max(worst, Math.abs(E - e * Math.sin(E) - M)); cases++;
     }
   });
-  check('Kepler solver reproduces M = E - e sin E (eccentricities 0 to 0.9)', worst < 1e-9, cases + ' cases, worst residual ' + worst.toExponential(1));
+  check('Kepler solver reproduces M = E - e sin E (eccentricities 0 to 0.999)', worst < 1e-9, cases + ' cases, worst residual ' + worst.toExponential(1));
 })();
 
 /* --- Earth: equinoxes and solstices, with the precession correction --- */
